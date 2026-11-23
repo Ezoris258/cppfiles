@@ -16,7 +16,6 @@ int main()
     for (int i = 1; i <= n; i++)
     {
         int a;
-        cin >> a;
         while (cin >> a && a != 0)
         {
             adj[i].push_back(a);
@@ -48,7 +47,7 @@ int main()
 
     while (!ans.empty())
     {
-        cout << ans.front();
+        cout << ans.front()<<' ';
         ans.pop();
     }
 
