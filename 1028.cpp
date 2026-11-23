@@ -4,18 +4,14 @@ int n, cnt;
 vector<int> q;
 int js(int n)
 {
-    int i = 1;
-    cnt++;
-    if (q[i] == 0)
+    if (q[n] != -1)
+        return q[n];
+    int res = 1;
+    for (int i = 1; i <= n >> 1; ++i)
     {
-
-        while (n / 2 >= i)
-        {
-            q[i] = js(i);
-            i++;
-        }
+        res += js(i);
     }
-    return q[i];
+    return q[n] = res;
 }
 int main()
 {
@@ -23,9 +19,9 @@ int main()
     cin.tie(nullptr);
 
     cin >> n;
-    q.resize(n + 1);
-    js(n);
-    cout << cnt;
+    q.resize(n + 1, -1);
+    q[1] = 1;
+    cout << js(n);
 
     return 0;
 }

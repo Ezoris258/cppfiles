@@ -2,13 +2,13 @@
 using namespace std;
 int n;
 vector<int> val;
-vector<vector<int>> adj, dp;
+vector<vector<int>> dis, dp;
 vector<bool> has_f;
 
 void DP(int u)
 {
     dp[u][1] = val[u];
-    for (int v : adj[u])
+    for (int v : dis[u])
     {
         DP(v);
         dp[u][0] += max(dp[v][0], dp[v][1]);
@@ -25,7 +25,7 @@ int main()
     cin >> n;
 
     val.resize(n + 1);
-    adj.resize(n + 1);
+    dis.resize(n + 1);
     has_f.resize(n + 1, false);
     dp.resize(n + 1, vector<int>(2));
 
@@ -37,7 +37,7 @@ int main()
     {
         int l, k;
         cin >> l >> k;
-        adj[k].push_back(l);
+        dis[k].push_back(l);
         has_f[l] = true;
     }
     int root = 1;
