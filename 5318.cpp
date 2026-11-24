@@ -1,57 +1,81 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-vector<int> g[100005];
-bool vis[100005];
-
-void bfs(int i){
+int n, m;
+vector<vector<int>> adj;
+vector<bool> vis;
+queue<int> ans;
+void bfs(int p)
+{
     queue<int> q;
-    q.push(i);
-    vis[i]=true;
-
-    while(!q.empty()){
-        int u=q.front();
+    q.push(p);
+    ans.push(p);
+    while (!q.empty())
+    {
+        int u = q.front();
         q.pop();
-        cout<<u<<' ';
-        for(int a:g[u]){
-            if(!vis[a]){
-                vis[a]=true;
+        vis[u] = true;
+
+        for (auto a : adj[u])
+        {
+            if (!vis[a])
+            {
                 q.push(a);
+                ans.push(a);
+                vis[a] = true;
             }
         }
-
     }
-
 }
-
-void dfs(int a){
-    vis[a]=true;
-    cout<<a<<' ';
-    for(int i : g[a]){
-        if(!vis[i])  dfs(i);
+void dfs(int p)
+{
+    vis[p] = true;
+    ans.push(p);
+    for (auto a : adj[p])
+    {
+        if (!vis[a])
+        {
+            dfs(a);
+        }
     }
-
 }
-
-int main(){
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    int n,m;  cin>>n>>m;
-    for (int i=0;i<m;i++){
-        int u,v;
-        cin>>u>>v;
-
-        g[u].push_back(v);
+    cin >> n >> m;
+    adj.resize(n + 1);
+    vis.resize(n + 1, false);
+    for (int i = 1; i <= m; i++)
+    {
+        int x, y;
+        cin >> x >> y;
+        adj[x].push_back(y);
     }
-    for(int i=1;i<=n;i++){
-        sort(g[i].begin(),g[i].end());
+    for (int i = 1; i <= n; i++)
+    {
+        sort(adj[i].begin(), adj[i].end());
     }
 
     dfs(1);
-    cout<<'\n';
-    memset(vis,false,sizeof(vis));
+    while (!ans.empty())
+    {
+        int i = ans.front();
+        ans.pop();
+        cout << i << ' ';
+    }
+
+    cout << '\n';
+
+    vis.assign(n + 1, false);
 
     bfs(1);
+    while (!ans.empty())
+    {
+        int i = ans.front();
+        ans.pop();
+        cout << i << ' ';
+    }
 
     return 0;
 }
