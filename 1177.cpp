@@ -1,6 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
 vector<int> a;
+inline void readn(int &n)
+{
+    int c = getchar();
+    n = 0;
+    while (c < '0' || c > '9')
+    {
+        if (c == EOF)
+            return;
+        c = getchar();
+    }
+    while (c >= '0' && c <= '9')
+    {
+        c -= '0';
+        n = n * 10 + c;
+        c = getchar();
+    }
+}
 void qs(int l, int r)
 {
     if (l >= r)
@@ -26,16 +43,17 @@ void qs(int l, int r)
     qs(l, j);
     qs(i, r);
 }
-int main(){
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
-    cin >> n;
+    readn(n);
     a.resize(n);
     for (int i = 0; i < n; i++)
     {
-        cin >> a[i];
+        readn(a[i]);
     }
     qs(0, n - 1);
 
