@@ -26,7 +26,8 @@ void f(ll u, ll num, ll cnt, ll last_p)
             f(u + 1, num, cnt, i);
             cnt /= (i + 1);
         }
-        else break;
+        else
+            break;
     }
 }
 
