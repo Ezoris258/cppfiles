@@ -4,15 +4,16 @@ using ll = long long;
 ll a, b, p, ans;
 ll mod(ll a, ll b, ll p)
 {
-    int t = b / 2;
-    ll s = 1 % p;
-    if (t != 0)
+    ll res = 1;
+    while (b)
     {
-        s = mod(a, t, p) * mod(a, t, p) % p;
+        if (b & 1)
+            res = res * a % p;
+        b >>= 1;
+        a =a * a % p;
     }
-    if (b & 1)
-        s = s * a % p;
-    return s;
+
+    return res % p;
 }
 
 int main()
