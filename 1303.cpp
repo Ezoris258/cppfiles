@@ -34,7 +34,6 @@ int main()
         res[i] %= 10;
     }
 
-    // 去掉前导零
     int pos = 0;
     while (pos < res.size() && res[pos] == 0)
         pos++;
