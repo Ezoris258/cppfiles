@@ -29,7 +29,7 @@ int main()
 
     for (int i = 1; i <= N; i++)
     {
-        cin >> a[i];
+         cin >> a[i];
         sum[i] = sum[i - 1] + a[i];
         l = max(l, a[i]);
     }
