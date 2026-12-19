@@ -3,7 +3,6 @@ using namespace std;
 using ll = long long;
 ll L, m, n, minn = INT_MAX;
 vector<ll> a;
-// vector<bool> rmv;
 bool check(ll s)
 {
     ll last = a[0], cnt = 0;
@@ -28,7 +27,6 @@ int main()
 
     cin >> L >> n >> m;
     a.resize(n + 2);
-    // rmv.resize(n+2);
 
     for (int i = 1; i <= n; i++)
     {
