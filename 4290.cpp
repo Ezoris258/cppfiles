@@ -2,7 +2,7 @@
 using namespace std;
 
 int W, I, N, G,l,m[256],s[5],dp[250][250][5],n;
-bool ok[5][5][5],flag;
+bool odist[5][5][5],flag;
 string str;
 int main()
 {
@@ -16,7 +16,7 @@ int main()
         for(int j=1;j<=s[i];j++){
             char x,y;
             cin>>x>>y;
-            ok[m[x]][m[y]][i]=1;
+            odist[m[x]][m[y]][i]=1;
         }
     }
     
@@ -29,12 +29,19 @@ int main()
     for(int dist=1;dist<n;dist++){
         for(int i=1;i+dist<=n;i++){
             int j=i+dist;
-            
+            for(int x=1;x<=4;x++){
+                for(int y=1;y<=4;y++){
+                    for(int z=1;z<=4;z++){
+                        dp[i][j][dist]=
+                        (dp[i][dist][x]&&dp[dist+1][j][y]&&dp[x][y][dist]);
+                    }
+                }
+            }
         }
     }
 
 
-
+    
 
     return 0;
 }
